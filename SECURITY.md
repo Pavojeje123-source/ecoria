@@ -123,6 +123,39 @@ de modo que no son invocables por REST.
 - `poweredByHeader: false`: no se anuncia el framework en las respuestas.
 - Cero usos de `dangerouslySetInnerHTML` en todo `src/`.
 
+**Autenticación y protección de rutas**
+
+- La identidad se verifica con `supabase.auth.getUser()`, nunca con
+  `getSession()`: la primera valida el token contra Supabase, la segunda se
+  limita a leer la cookie que envía el navegador.
+- El rol se lee de `public.profiles`, **nunca de `raw_user_meta_data`** ni del
+  token. Los metadatos del usuario son escribibles desde el cliente.
+- `getSessionProfile()` no devuelve nunca un rol por omisión: si el rol no se
+  puede leer, no hay sesión utilizable. Suponer el rol más bajo sería adivinar
+  un permiso.
+- La comprobación que cuenta está en `src/app/panel/layout.tsx`, junto al
+  acceso a los datos. `src/proxy.ts` redirige antes por comodidad y para
+  renovar los tokens, pero **no autoriza**: no lee roles, y si su redirección
+  desapareciera no debería abrirse ningún dato. Verificado con `curl` que
+  `/panel`, `/panel/lotes` y `/panel/lotes/[id]` responden 307 hacia
+  `/acceso` sin sesión. La independencia del layout respecto al proxy está
+  comprobada por lectura del código, no de extremo a extremo.
+- El destino de la redirección posterior al acceso se normaliza con
+  `safeNextPath()`, que solo acepta rutas internas bajo `/panel`. Rechaza
+  también `//host` y `/\host`, que empiezan por `/` y pasarían una
+  comprobación ingenua. Verificado de extremo a extremo y cubierto por
+  `tests/permissions.test.ts`.
+- Un solo mensaje para todo fallo de credenciales: no se distingue «ese correo
+  no existe» de «la contraseña no es esa», para que la pantalla no sirva de
+  comprobador de qué cuentas existen. El error de Supabase nunca se devuelve;
+  solo se traduce el 429 de límite de frecuencia, porque decir «contraseña
+  incorrecta» ahí sería engañoso.
+- Sin registro público: `enable_signup = false` en `supabase/config.toml`, y
+  ninguna interfaz permite elegir rol.
+- La clave publicable **no aparece en ningún bundle del navegador ni en el HTML
+  servido** (0 coincidencias en `.next/static/` y en `/`, `/demo` y
+  `/acceso`), porque hasta ahora solo se usa el cliente de servidor.
+
 **Reglas para funcionalidades futuras**
 
 - Toda Server Action y Route Handler valida sus entradas con un esquema antes
@@ -260,9 +293,10 @@ Ordenado por prioridad.
    junto a la migración, no después.
 2. **Imponer en el servidor la máquina de estados del Pasaporte**, según la
    advertencia de la sección 6, antes de permitir cualquier dato real.
-3. **Al incorporar Supabase Auth:** `proxy.ts` para renovar la sesión,
-   verificación de identidad en servidor, autorización por roles y MFA para
-   cuentas administrativas.
+3. **MFA para las cuentas administrativas.** El resto de este punto ya está
+   hecho: `proxy.ts` renueva la sesión, la identidad se verifica en servidor y
+   la autorización por rol está escrita en la base. Falta el segundo factor
+   para `admin`, que es la cuenta capaz de cambiar roles ajenos.
 4. **CSP con nonce** cuando existan rutas dinámicas, siguiendo la guía de
    Next.js, para retirar `'unsafe-inline'`.
 5. **Validación de entradas** con esquemas en la primera Server Action o Route

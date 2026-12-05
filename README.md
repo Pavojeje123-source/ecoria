@@ -99,14 +99,19 @@ petición manipulada desde el navegador se rechace igual.
 | --- | --- | --- |
 | `/` | Pública | Problema, propuesta, personas, caso piloto |
 | `/demo` | Pública | Prototipo con datos ficticios, sin backend |
-| `/acceso` | Pública | Inicio de sesión. **Diseñada, no construida** |
-| `/panel` | Autenticada | Resumen según el rol. **Diseñada, no construida** |
+| `/acceso` | Pública | Inicio de sesión por correo y contraseña |
+| `/panel` | Autenticada | Resumen de lo que permite el rol de la sesión |
 | `/panel/lotes` | Autenticada | Lotes visibles para ese usuario. **Diseñada, no construida** |
 | `/panel/lotes/[id]` | Autenticada | Pasaporte individual y acciones permitidas. **Diseñada, no construida** |
 
-Hoy solo responden `/` y `/demo`. Las cuatro rutas marcadas existen como
-diseño en este documento y en [`docs/database.md`](docs/database.md); el
-código no está escrito.
+`/acceso` y `/panel` responden: el inicio de sesión funciona contra Supabase
+Auth y `/panel` rechaza a quien no tiene sesión, comprobado con `curl` sobre
+un servidor de producción. Lo que **no** se ha podido comprobar es entrar:
+no existe ninguna cuenta, porque las migraciones no están aplicadas y crear
+una habría significado inventarse credenciales.
+
+Las dos rutas de lotes existen solo como diseño en este documento y en
+[`docs/database.md`](docs/database.md).
 
 No habrá registro público: las cuentas se crearán por invitación
 administrativa, y un usuario no podrá elegir ni cambiar su propio rol. Eso ya
@@ -199,11 +204,18 @@ npx supabase test db  # políticas RLS en PostgreSQL (requiere Docker)
 | Reglas de transición | `tests/rules.test.ts` | 29 | Ejecutada, pasa |
 | Cantidades y unidades | `tests/balance.test.ts` | 18 | Ejecutada, pasa |
 | Ciclo de vida del lote | `tests/reducer.test.ts` | 28 | Ejecutada, pasa |
-| Autorización por rol | `tests/permissions.test.ts` | — | **No escrita todavía** |
+| Autorización por rol | `tests/permissions.test.ts` | 32 | Ejecutada, pasa |
 | Políticas RLS (pgTAP) | `supabase/tests/` | — | **No escritas todavía** |
 
-Las 75 pruebas del dominio se ejecutan y pasan. Cubren las reglas de
-transición en el navegador, que es donde viven hoy.
+Las 107 pruebas se ejecutan y pasan. Cubren las reglas de transición, las
+cantidades, el ciclo de vida del lote, la autorización por rol y la validación
+del destino de redirección tras iniciar sesión.
+
+Las de autorización prueban el **espejo en el cliente**
+(`src/lib/auth/permissions.ts`), no la base de datos. Ese espejo existe para no
+ofrecer botones que vayan a fallar; lo que de verdad autoriza son las políticas
+RLS. La prueba sirve igualmente: deja por escrito qué debe conceder y negar
+cada rol, y es la tabla de casos contra la que se escribirán las pruebas pgTAP.
 
 Lo que **no** está probado es la autorización en la base de datos. Las
 migraciones de `supabase/migrations/` están escritas y se analizan sin error
@@ -268,12 +280,21 @@ Claude Code), la declaración completa está en
 - Cuatro migraciones SQL: esquema, RLS, funciones de transición y vistas
   derivadas. Analizadas sintácticamente, nunca aplicadas.
 
+**Construido y verificado en lo que se puede verificar sin base de datos**
+
+- Inicio de sesión, cierre de sesión y renovación de la sesión en `proxy.ts`.
+- Protección de `/panel/*`: comprobado que `/panel`, `/panel/lotes` y
+  `/panel/lotes/[id]` responden 307 hacia `/acceso` sin sesión.
+- Validación del destino de redirección: comprobado que
+  `/acceso?next=https://otro-sitio` acaba apuntando a `/panel`.
+
 **No existe todavía**
 
-- Autenticación SSR, protección de rutas y verificación de rol en servidor.
-- Persistencia del ciclo de vida de un lote: `/acceso` y `/panel/*` no están
-  construidas, aunque esta documentación ya describe su diseño.
-- Pruebas de autorización, en TypeScript y en pgTAP.
+- Persistencia del ciclo de vida de un lote: `/panel/lotes` y
+  `/panel/lotes/[id]` no están construidas.
+- Pruebas pgTAP de las políticas RLS.
+- Una sola cuenta de usuario. Sin cuentas, iniciar sesión de verdad no se ha
+  probado nunca.
 
 **No existe**
 
