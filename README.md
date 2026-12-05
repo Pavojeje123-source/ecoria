@@ -205,7 +205,7 @@ npx supabase test db  # políticas RLS en PostgreSQL (requiere Docker)
 | Cantidades y unidades | `tests/balance.test.ts` | 18 | Ejecutada, pasa |
 | Ciclo de vida del lote | `tests/reducer.test.ts` | 28 | Ejecutada, pasa |
 | Autorización por rol | `tests/permissions.test.ts` | 32 | Ejecutada, pasa |
-| Políticas RLS (pgTAP) | `supabase/tests/` | — | **No escritas todavía** |
+| Políticas RLS (pgTAP) | `supabase/tests/` | 61 | **Escritas, sin ejecutar** |
 
 Las 107 pruebas se ejecutan y pasan. Cubren las reglas de transición, las
 cantidades, el ciclo de vida del lote, la autorización por rol y la validación
@@ -215,7 +215,9 @@ Las de autorización prueban el **espejo en el cliente**
 (`src/lib/auth/permissions.ts`), no la base de datos. Ese espejo existe para no
 ofrecer botones que vayan a fallar; lo que de verdad autoriza son las políticas
 RLS. La prueba sirve igualmente: deja por escrito qué debe conceder y negar
-cada rol, y es la tabla de casos contra la que se escribirán las pruebas pgTAP.
+cada rol, y es la tabla de casos sobre la que están escritas las 61
+aserciones pgTAP de `supabase/tests/`, que son las que sí probarían la
+autorización de verdad.
 
 Lo que **no** está probado es la autorización en la base de datos. Las
 migraciones de `supabase/migrations/` están escritas y se analizan sin error
@@ -279,6 +281,8 @@ Claude Code), la declaración completa está en
 
 - Cuatro migraciones SQL: esquema, RLS, funciones de transición y vistas
   derivadas. Analizadas sintácticamente, nunca aplicadas.
+- 61 aserciones pgTAP sobre las políticas RLS, el ciclo de vida y la
+  inmutabilidad del historial. Requieren Docker para ejecutarse.
 
 **Construido y verificado en lo que se puede verificar sin base de datos**
 
@@ -292,7 +296,6 @@ Claude Code), la declaración completa está en
 
 - Persistencia del ciclo de vida de un lote: `/panel/lotes` y
   `/panel/lotes/[id]` no están construidas.
-- Pruebas pgTAP de las políticas RLS.
 - Una sola cuenta de usuario. Sin cuentas, iniciar sesión de verdad no se ha
   probado nunca.
 

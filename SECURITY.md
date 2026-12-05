@@ -56,6 +56,12 @@ PostgreSQL y que las 21 funciones cumplen las reglas estructurales de la
 sección siguiente. Eso descarta errores de sintaxis; no demuestra que la
 autorización funcione.
 
+Las pruebas que sí lo demostrarían están escritas: **61 aserciones pgTAP** en
+`supabase/tests/`, repartidas en visibilidad bajo RLS, máquina de estados e
+inmutabilidad del historial. Tampoco se han ejecutado, por la misma razón, y es
+posible que alguna falle por un error de las pruebas y no del esquema. Se
+ejecutan con `npx supabase test db`.
+
 **Lo que las migraciones ya imponen, cuando se apliquen**
 
 - RLS habilitado en las cuatro tablas en la misma migración que las crea, y
