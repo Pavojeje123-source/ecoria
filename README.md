@@ -99,13 +99,20 @@ petición manipulada desde el navegador se rechace igual.
 | --- | --- | --- |
 | `/` | Pública | Problema, propuesta, personas, caso piloto |
 | `/demo` | Pública | Prototipo con datos ficticios, sin backend |
-| `/acceso` | Pública | Inicio de sesión por correo y contraseña |
-| `/panel` | Autenticada | Resumen según el rol de la sesión |
-| `/panel/lotes` | Autenticada | Lotes visibles para ese usuario |
-| `/panel/lotes/[id]` | Autenticada | Pasaporte individual y acciones permitidas |
+| `/acceso` | Pública | Inicio de sesión. **Diseñada, no construida** |
+| `/panel` | Autenticada | Resumen según el rol. **Diseñada, no construida** |
+| `/panel/lotes` | Autenticada | Lotes visibles para ese usuario. **Diseñada, no construida** |
+| `/panel/lotes/[id]` | Autenticada | Pasaporte individual y acciones permitidas. **Diseñada, no construida** |
 
-No existe registro público: las cuentas se crean por invitación administrativa.
-Un usuario no puede elegir ni cambiar su propio rol.
+Hoy solo responden `/` y `/demo`. Las cuatro rutas marcadas existen como
+diseño en este documento y en [`docs/database.md`](docs/database.md); el
+código no está escrito.
+
+No habrá registro público: las cuentas se crearán por invitación
+administrativa, y un usuario no podrá elegir ni cambiar su propio rol. Eso ya
+está impuesto en las migraciones —`enable_signup = false` en
+[`supabase/config.toml`](supabase/config.toml), y el rol protegido por grant
+de columna, política y disparador— aunque todavía no haya interfaz.
 
 ## Tecnologías
 
@@ -115,7 +122,7 @@ Un usuario no puede elegir ni cambiar su propio rol.
 | UI | React 19.3, Tailwind CSS v4 | Tokens de diseño en CSS, sin configuración JS |
 | Datos y auth | Supabase (PostgreSQL + Auth) | RLS en la base: la autorización no depende de la interfaz |
 | Lenguaje | TypeScript en modo estricto | — |
-| Pruebas | `node:test` nativo | Node 26 ejecuta TypeScript sin compilar: cero dependencias |
+| Pruebas | Vitest | Resuelve el alias `@/*` y ejecuta TypeScript sin paso de compilación |
 | Despliegue | Vercel | — |
 
 **Dependencias de producción: 5.** No hay biblioteca de iconos, de animación,
@@ -126,8 +133,8 @@ SVG escritos a mano.
 
 ## Instalación
 
-Requisitos: **Node.js 24 o superior** (las pruebas usan la ejecución nativa de
-TypeScript) y npm.
+Requisitos: **Node.js 22 o superior** y npm. Para la base de datos en local,
+además, Docker.
 
 ```bash
 git clone https://github.com/Pavojeje123-source/ecoria.git
@@ -192,12 +199,19 @@ npx supabase test db  # políticas RLS en PostgreSQL (requiere Docker)
 | Reglas de transición | `tests/rules.test.ts` | 29 | Ejecutada, pasa |
 | Cantidades y unidades | `tests/balance.test.ts` | 18 | Ejecutada, pasa |
 | Ciclo de vida del lote | `tests/reducer.test.ts` | 28 | Ejecutada, pasa |
-| Autorización por rol | `tests/permissions.test.ts` | — | Ejecutada, pasa |
-| Políticas RLS (pgTAP) | `supabase/tests/` | — | **Escritas, sin ejecutar** |
+| Autorización por rol | `tests/permissions.test.ts` | — | **No escrita todavía** |
+| Políticas RLS (pgTAP) | `supabase/tests/` | — | **No escritas todavía** |
 
-Las pruebas de RLS no se han podido ejecutar porque en el entorno de desarrollo
-usado no hay Docker ni la CLI de Supabase. Están escritas y versionadas; su
-resultado es desconocido hasta que alguien las corra.
+Las 75 pruebas del dominio se ejecutan y pasan. Cubren las reglas de
+transición en el navegador, que es donde viven hoy.
+
+Lo que **no** está probado es la autorización en la base de datos. Las
+migraciones de `supabase/migrations/` están escritas y se analizan sin error
+con el analizador sintáctico de PostgreSQL, pero no se han aplicado a ningún
+proyecto: el entorno de desarrollo usado no tiene Docker, ni la CLI de
+Supabase, ni `psql`. Que una política conceda y niegue lo que dice
+[`docs/database.md`](docs/database.md) es, por ahora, una afirmación sin
+evidencia.
 
 ## Diferencia entre la demostración y el sistema real
 
@@ -251,13 +265,15 @@ Claude Code), la declaración completa está en
 
 **Escrito pero sin ejecutar**
 
-- Migraciones SQL con RLS, restricciones y funciones de transición.
-- Pruebas pgTAP de las políticas.
+- Cuatro migraciones SQL: esquema, RLS, funciones de transición y vistas
+  derivadas. Analizadas sintácticamente, nunca aplicadas.
 
-**Preparado, pendiente de credenciales**
+**No existe todavía**
 
 - Autenticación SSR, protección de rutas y verificación de rol en servidor.
-- Persistencia del ciclo de vida de un lote.
+- Persistencia del ciclo de vida de un lote: `/acceso` y `/panel/*` no están
+  construidas, aunque esta documentación ya describe su diseño.
+- Pruebas de autorización, en TypeScript y en pgTAP.
 
 **No existe**
 

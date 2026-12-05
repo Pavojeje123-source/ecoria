@@ -9,9 +9,12 @@ npm run dev     # dev server on http://localhost:3000 (Turbopack)
 npm run build   # production build
 npm run start   # serve the production build
 npm run lint    # bare `eslint` — no path args, relies on the flat config's own ignores
+npm run typecheck  # tsc --noEmit
+npm test        # vitest run — 75 domain tests
+npm run test:watch
 ```
 
-There is no test runner, test framework, or CI config in this repo yet. Don't claim tests pass; if tests are needed, pick a runner and say so first. `npx tsc --noEmit` is the typecheck.
+Tests are Vitest, config in `vitest.config.mts` (**`.mts`, not `.ts`**: the package has no `"type": "module"`, so a `.ts` config loads as CJS, `import.meta.url` goes undefined and the `@` alias silently breaks). Specs live in `tests/` and cover `src/lib/demo/` only — pure functions, no DOM, no component tests. Single file: `npx vitest run tests/rules.test.ts`. There is no CI config.
 
 ## Read the installed Next.js docs before writing code
 
@@ -63,9 +66,22 @@ Four things about this setup are easy to get wrong:
 
 [src/lib/supabase/](src/lib/supabase/) holds a browser client and a server client built on `@supabase/ssr`, plus `env.ts` which validates the public config. **They have no consumers yet** — both routes are static and read no data, and the prototype deliberately imports nothing from here. Use them rather than calling `createClient` directly, so the client/server split stays intact.
 
-There are **no tables and no migrations**. Before the first one: enable RLS and write the policies in the same change. Session refresh needs a `proxy.ts` (Next 16's renamed `middleware.ts`); there is none yet.
+`supabase/migrations/` holds four migrations — schema, RLS, lifecycle functions, derived views — that are **written and never applied**. No Docker, Supabase CLI or `psql` in the dev environment used, so the RLS policies are unproven. Don't describe them as working. [docs/database.md](docs/database.md) documents the model and says exactly what was and was not verified.
 
-When the prototype gains a backend, the integrity rules in `src/lib/demo/rules.ts` must be re-enforced in the database — they currently run in the browser, where they are UX, not authorization. SECURITY.md §6 spells out what that requires.
+**Never apply them to the remote project without explicit authorization from the user.**
+
+The model's load-bearing choices, so you don't undo them by accident:
+
+- **No `status` column anywhere.** Stage is derived from `lot_events` by the `public.lot_state` view. Adding a stored status would let a client write a state.
+- **`lot_events` is append-only** and `waste_lots` immutable: no `UPDATE`/`DELETE` grants, plus `ecoria.reject_mutation()` triggers.
+- **`authenticated` has zero write grants** on `waste_lots`, `lot_events`, `lot_assignments`. The only writes are the 11 `SECURITY DEFINER` functions in `public`. If you need a new write, add a function — do not add a policy.
+- **Authorization predicates live in schema `ecoria`**, which `config.toml` deliberately keeps out of `schemas`, so PostgREST cannot reach them. They are `SECURITY DEFINER` to break RLS recursion on `profiles`, not for convenience.
+- **The role is never read from `raw_user_meta_data`** — that is client-writable. Three independent layers guard it: column-level grant, RLS policy, `ecoria.guard_profile_role()` trigger.
+- Declared and received quantities are separate records; received lives in its event so it can never overwrite declared.
+
+Session refresh needs a `proxy.ts` (Next 16's renamed `middleware.ts`); there is none yet.
+
+The integrity rules in `src/lib/demo/rules.ts` run in the browser, where they are UX, not authorization. The migrations re-impose them in PostgreSQL. SECURITY.md §2 and §6 spell out the rest.
 
 Env vars live in `.env.local`, which is gitignored (`.env*`, with a single `!.env.example` exception) and must stay that way:
 
