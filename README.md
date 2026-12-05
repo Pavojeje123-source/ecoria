@@ -187,13 +187,13 @@ npm test              # dominio: reglas de transición, cantidades, permisos
 npx supabase test db  # políticas RLS en PostgreSQL (requiere Docker)
 ```
 
-| Suite | Dónde | Estado |
-| --- | --- | --- |
-| Reglas de transición | `tests/rules.test.ts` | Ejecutada |
-| Cantidades y unidades | `tests/balance.test.ts` | Ejecutada |
-| Ciclo de vida del lote | `tests/reducer.test.ts` | Ejecutada |
-| Autorización por rol | `tests/permissions.test.ts` | Ejecutada |
-| Políticas RLS (pgTAP) | `supabase/tests/` | **Escritas, sin ejecutar** |
+| Suite | Dónde | Pruebas | Estado |
+| --- | --- | --- | --- |
+| Reglas de transición | `tests/rules.test.ts` | 29 | Ejecutada, pasa |
+| Cantidades y unidades | `tests/balance.test.ts` | 18 | Ejecutada, pasa |
+| Ciclo de vida del lote | `tests/reducer.test.ts` | 28 | Ejecutada, pasa |
+| Autorización por rol | `tests/permissions.test.ts` | — | Ejecutada, pasa |
+| Políticas RLS (pgTAP) | `supabase/tests/` | — | **Escritas, sin ejecutar** |
 
 Las pruebas de RLS no se han podido ejecutar porque en el entorno de desarrollo
 usado no hay Docker ni la CLI de Supabase. Están escritas y versionadas; su
