@@ -1,0 +1,48 @@
+# Configuración de la pila local de Supabase (requiere Docker).
+#
+# Deliberadamente mínima: solo lo que ECORIA necesita decidir explícitamente.
+# La CLI rellena el resto con sus valores por defecto.
+
+project_id = "ecoria"
+
+[api]
+enabled = true
+port = 54321
+# `ecoria` NO aparece aquí a propósito. Es el esquema de los predicados de
+# autorización: si se expusiera, un cliente podría invocarlos por REST.
+schemas = ["public"]
+extra_search_path = ["public"]
+max_rows = 200
+
+[db]
+port = 54322
+major_version = 17
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+enabled = true
+port = 54324
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+
+# No hay registro público. Las cuentas se crean por invitación administrativa,
+# porque un alta libre permitiría a cualquiera entrar al panel. El rol inicial
+# lo asigna quien administra, nunca la persona que se registra.
+enable_signup = false
+
+[auth.email]
+enable_signup = false
+enable_confirmations = true
+double_confirm_changes = true
+
+[auth.sms]
+enable_signup = false

@@ -42,9 +42,52 @@ Referencias: OWASP ASVS, documentación de seguridad de Next.js
 
 ## 2. Supabase y base de datos
 
-**No se ha creado ninguna tabla ni ejecutado ninguna migración.** Ni en la
-portada ni en el prototipo. Lo único que existe es la preparación de clientes
-en `src/lib/supabase/`, sin consumidores.
+**No se ha ejecutado ninguna migración.** Ni contra un proyecto local ni
+contra el remoto. Existen cuatro migraciones **escritas y versionadas** en
+`supabase/migrations/`, y el modelo está documentado en
+[`docs/database.md`](docs/database.md), pero en el proyecto Supabase real
+sigue sin haber ninguna tabla. Los clientes de `src/lib/supabase/` continúan
+sin consumidores.
+
+El entorno de desarrollo usado no tiene Docker, ni la CLI de Supabase, ni
+`psql`, así que **las políticas RLS no se han probado**. Lo único comprobado
+es que las migraciones se analizan sin error con el analizador sintáctico de
+PostgreSQL y que las 21 funciones cumplen las reglas estructurales de la
+sección siguiente. Eso descarta errores de sintaxis; no demuestra que la
+autorización funcione.
+
+**Lo que las migraciones ya imponen, cuando se apliquen**
+
+- RLS habilitado en las cuatro tablas en la misma migración que las crea, y
+  antes del primer registro.
+- Políticas por operación y por rol, evaluadas contra `auth.uid()`. Ninguna
+  usa `using (true)` ni `with check (true)`.
+- **Cero grants de escritura para `authenticated`** sobre `waste_lots`,
+  `lot_events` y `lot_assignments`. La ausencia de política es denegación.
+- `anon` sin un solo grant ni política sobre ninguna tabla.
+- El historial es *append-only*: sin grants de `UPDATE`/`DELETE` y con un
+  disparador que los rechaza aunque alguien concediera el grant por error.
+- El rol de un usuario está protegido por tres capas que no comparten código:
+  grant a nivel de columna, política RLS y disparador. El rol **nunca** se lee
+  de `raw_user_meta_data`, que es escribible desde el cliente.
+
+**Sobre las funciones `SECURITY DEFINER`**
+
+Hay 20, y son la única vía de escritura. Es una decisión, no una comodidad: el
+cliente no tiene permiso de `INSERT`, así que la superficie de escritura es
+estrecha y auditable en lugar de `INSERT` libre con políticas. Todas, sin
+excepción:
+
+- llevan `set search_path = ''` y cualifican cada nombre con su esquema;
+- resuelven el actor desde `auth.uid()` y **nunca lo aceptan como argumento**;
+- no construyen SQL dinámico;
+- tienen `EXECUTE` revocado de `PUBLIC` y de `anon`, concedido solo a
+  `authenticated`;
+- devuelven un identificador, no datos de otras personas.
+
+Los predicados que evalúan las políticas viven en el esquema `ecoria`, que
+**no está expuesto a la API** (`config.toml` declara `schemas = ["public"]`),
+de modo que no son invocables por REST.
 
 **Reglas para cuando existan datos**
 
