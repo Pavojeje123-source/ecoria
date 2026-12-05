@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ──────────────────────────────────────────────────────────────
+   ECORIA — sistema de diseño
+   Tailwind v4: los tokens se declaran en CSS, no en tailwind.config.
+   Cada --color-* de @theme genera utilidades (bg-*, text-*, border-*).
+   ────────────────────────────────────────────────────────────── */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Paleta */
+  --color-forest: #123d2a;
+  --color-green: #247a4a;
+  --color-sage: #72a985;
+  --color-mint: #dcefe2;
+  --color-cream: #f8faf5;
+  --color-ink: #17251d;
+  --color-muted: #68756c;
+  --color-amber: #e99a45;
+
+  /* Tipografía */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+
+  /* Curvas de animación */
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Animaciones */
+  --animate-flow: flow 2.6s linear infinite;
+  --animate-rise: rise 0.7s var(--ease-out-soft) both;
+  --animate-breathe: breathe 6s ease-in-out infinite;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
   }
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Compensa la cabecera fija al saltar a un ancla */
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* Evita desbordes horizontales en móvil por elementos decorativos */
+  overflow-x: hidden;
+}
+
+/* Foco visible y consistente en toda la interfaz */
+:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Respeta la preferencia del sistema: sin movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::selection {
+  background-color: var(--color-mint);
+  color: var(--color-forest);
+}
+
+/* Retícula de puntos finos, usada como textura de fondo */
+@utility bg-grid {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--color-forest) 14%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
 }
