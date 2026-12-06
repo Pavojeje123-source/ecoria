@@ -8,7 +8,7 @@ import { ValidationQuestions } from "@/components/demo/ValidationQuestions";
 export const metadata: Metadata = {
   title: "Pasaporte ECORIA — prototipo interactivo",
   description:
-    "Prototipo interactivo con datos de demostración: registrar un lote de residuos orgánicos y seguir su recorrido hasta una confirmación de aprovechamiento. No es un sistema en funcionamiento.",
+    "Prototipo interactivo con datos de demostración: registrar un lote de residuos orgánicos y seguir su recorrido hasta una confirmación de aprovechamiento. En validación con el Mercado Campesino de Tarija, todavía no en operación.",
   alternates: { canonical: "/demo" },
   openGraph: {
     title: "Pasaporte ECORIA — prototipo interactivo",

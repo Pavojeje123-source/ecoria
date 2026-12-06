@@ -34,14 +34,15 @@ export function DemoIntro() {
             <IconAlert className="h-3.5 w-3.5" />
           </span>
           <span>
-            Seguimos validando esta propuesta con personas del Mercado Campesino
-            de Tarija.{" "}
             <strong className="font-medium">
-              No es un sistema en funcionamiento
+              Prototipo en validación con el Mercado Campesino de Tarija.
             </strong>{" "}
-            y su viabilidad todavía no está demostrada: no sabemos aún si
-            registrar lotes encaja en la jornada de un puesto, ni si existen
-            receptores con capacidad real de recibirlos.
+            El recorrido completo ya está construido y funciona con datos de
+            demostración; el siguiente paso es contrastarlo con la jornada real
+            de un puesto. Dos preguntas guían esa etapa: cuánto tiempo puede
+            dedicar un comerciante a registrar un lote, y qué receptores pueden
+            hacerse cargo del material. Esas respuestas definen el diseño antes
+            de poner nada en operación.
           </span>
         </p>
       </div>

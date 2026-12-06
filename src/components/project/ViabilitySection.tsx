@@ -22,18 +22,18 @@ export function ViabilitySection() {
             id="viabilidad-titulo"
             className="mt-6 text-[1.875rem] leading-[1.12] font-semibold tracking-[-0.02em] text-forest text-balance sm:text-4xl"
           >
-            Lo que cuesta sostener esto, y lo que{" "}
+            Lo que cuesta sostener esto, y lo que queda por{" "}
             <span className="font-display font-normal italic text-amber">
-              no sabemos
-            </span>{" "}
-            todavía.
+              confirmar
+            </span>
+            .
           </h2>
         </div>
         <div className="flex flex-col justify-end gap-4">
           <p className="text-base leading-relaxed text-muted sm:text-lg">
-            Aquí no hay cifras en bolivianos porque no las tenemos. Lo que sí
-            sabemos es la forma del coste, y hay una conclusión que cambia la
-            conversación:{" "}
+            Todavía no ponemos cifras en bolivianos: cotizarlas forma parte del
+            trabajo de campo. Lo que sí está claro es la forma del coste, y hay
+            una conclusión que cambia la conversación:{" "}
             <strong className="font-medium text-forest">
               la parte de software cuesta prácticamente cero
             </strong>

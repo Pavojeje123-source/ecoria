@@ -98,7 +98,7 @@ export function ValidationQuestions() {
     >
       <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="max-w-3xl">
-          <Eyebrow>Lo que todavía no sabemos</Eyebrow>
+          <Eyebrow>Lo que vamos a validar</Eyebrow>
           <h2
             id="validacion-titulo"
             className="mt-6 text-[1.625rem] leading-[1.14] font-semibold tracking-[-0.02em] text-forest text-balance sm:text-3xl lg:text-[2.25rem]"
@@ -106,10 +106,10 @@ export function ValidationQuestions() {
             Las preguntas que llevamos al Mercado Campesino.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-            Terminar de construir un prototipo no valida nada. Este es el guion
-            con el que queremos mostrarlo a comerciantes, personal de
-            recolección y posibles receptores, para averiguar si la idea
-            resiste el contacto con su jornada real.
+            Construir el prototipo era el primer paso; validarlo con quienes lo
+            usarían es el siguiente. Este es el guion con el que lo llevamos a
+            comerciantes, personal de recolección y posibles receptores, para
+            comprobar cómo encaja en su jornada real y qué hay que ajustar.
           </p>
 
           <p className="mt-6 flex gap-3 rounded-2xl border border-forest/12 bg-cream px-4 py-4 text-sm leading-relaxed text-forest sm:px-5">
