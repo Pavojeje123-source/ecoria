@@ -100,7 +100,7 @@ export function DemoGuide({
                 <button
                   type="button"
                   onClick={() => onGo(step.role)}
-                  className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-forest/15 bg-white px-2.5 py-1.5 text-[0.75rem] font-medium text-forest transition-colors duration-200 hover:border-forest/30 hover:bg-mint/40"
+                  className="mt-2.5 inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-forest/15 bg-white px-3 py-1.5 text-[0.8125rem] font-medium text-forest transition-colors duration-200 hover:border-forest/30 hover:bg-mint/40"
                 >
                   Panel: {step.roleLabel}
                   {here ? (

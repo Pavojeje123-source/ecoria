@@ -25,7 +25,7 @@ export function DemoBanner() {
         <button
           type="button"
           onClick={() => dispatch({ type: "reset" })}
-          className="inline-flex items-center gap-1.5 rounded-full border border-amber/45 bg-white/70 px-3 py-1.5 text-xs font-medium text-[#8a5416] transition-colors hover:border-amber hover:bg-white"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-amber/45 bg-white/70 px-3.5 py-1.5 text-xs font-medium text-[#8a5416] transition-colors hover:border-amber hover:bg-white"
         >
           <IconReset className="h-3.5 w-3.5" />
           Reiniciar demostración
