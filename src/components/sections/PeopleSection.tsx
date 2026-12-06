@@ -1,5 +1,6 @@
 import type { ComponentType } from "react";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { ProvenanceTag } from "@/components/ui/ProvenanceTag";
 import { Section } from "@/components/ui/Section";
 import {
   IconAdmin,
@@ -7,6 +8,7 @@ import {
   IconMerchant,
   IconReceiver,
 } from "@/components/visuals/icons";
+import { FANI } from "@/content/evidence";
 
 type Profile = {
   code: string;
@@ -100,21 +102,80 @@ export function PeopleSection() {
         ))}
       </ul>
 
+      {/* El testimonio de Doña Fani: una conversación real, sin adornos */}
+      <figure className="mt-12 overflow-hidden rounded-2xl border border-green/25 bg-white lg:mt-16">
+        <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12 lg:p-10">
+          <div>
+            <p className="font-mono text-[0.6875rem] tracking-[0.18em] text-green uppercase">
+              La única persona del mercado con la que hemos hablado
+            </p>
+            <blockquote className="mt-5">
+              <p className="font-display text-xl leading-[1.4] text-forest italic sm:text-2xl lg:text-[1.75rem]">
+                {FANI.account}
+              </p>
+            </blockquote>
+            <figcaption className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
+              <span className="text-base font-medium text-forest">
+                {FANI.name}
+              </span>
+              <span aria-hidden="true" className="h-px w-5 bg-sage/60" />
+              <span className="text-sm text-muted">{FANI.role}</span>
+            </figcaption>
+            {/*
+              Parafraseado y marcado como tal: no se presenta entre comillas
+              porque no tenemos una cita literal, y ponerle palabras exactas a
+              una persona que existe sería inventarlas.
+            */}
+            <ProvenanceTag provenance={FANI.provenance} className="mt-5" />
+            <p className="mt-2.5 text-sm leading-relaxed text-muted">
+              {FANI.provenance.detail}
+            </p>
+          </div>
+
+          <div className="lg:border-l lg:border-forest/10 lg:pl-10">
+            <p className="font-mono text-[0.6875rem] tracking-[0.18em] text-muted uppercase">
+              Lo que esto permite afirmar
+            </p>
+            <p className="mt-4 text-sm leading-relaxed text-ink">
+              {FANI.supports}
+            </p>
+
+            <p className="mt-7 font-mono text-[0.6875rem] tracking-[0.18em] text-muted uppercase">
+              Lo que sigue sin saberse
+            </p>
+            <ul className="mt-4 flex flex-col gap-2.5">
+              {FANI.stillUnknown.map((item) => (
+                <li
+                  key={item}
+                  className="flex gap-2.5 text-sm leading-relaxed text-muted"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-[0.4375rem] inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-amber"
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </figure>
+
       {/* Transparencia sobre el estado real de la investigación */}
-      <div className="mt-10 grid gap-6 rounded-2xl border border-forest/10 bg-white/60 p-6 sm:p-8 lg:grid-cols-[1fr_1.3fr] lg:gap-10">
+      <div className="mt-6 grid gap-6 rounded-2xl border border-forest/10 bg-white/60 p-6 sm:p-8 lg:grid-cols-[1fr_1.3fr] lg:gap-10">
         <div>
           <p className="font-mono text-[0.6875rem] tracking-[0.18em] text-green uppercase">
             Estado de la investigación
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted">
-            Hemos conversado con una comerciante del mercado, que nos describió
-            cómo muchos residuos se dejan mezclados en bolsas esperando al
-            camión recolector. Es un primer indicio valioso,{" "}
+            Una persona no es una muestra. Lo de Doña Fani es un indicio
+            valioso,{" "}
             <strong className="font-medium text-forest">
               no una conclusión
             </strong>
-            . Ninguno de estos perfiles utiliza ECORIA todavía: seguimos
-            validando las causas con más personas.
+            , y ninguno de estos perfiles utiliza ECORIA todavía. Seguimos
+            validando las causas con más personas antes de dar por buena
+            cualquier solución.
           </p>
         </div>
         <div>

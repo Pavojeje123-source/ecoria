@@ -2,6 +2,7 @@ import Link from "next/link";
 import { EcoriaLogo } from "@/components/brand/EcoriaLogo";
 import {
   DEMO_ROUTE,
+  PROJECT_ROUTE,
   FOOTER_EXTRA_ITEMS,
   NAV_ITEMS,
 } from "@/content/navigation";
@@ -58,6 +59,14 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href={PROJECT_ROUTE}
+                  className="text-sm text-muted transition-colors hover:text-forest"
+                >
+                  Competencia, viabilidad e impacto
+                </Link>
+              </li>
               <li>
                 <Link
                   href={DEMO_ROUTE}

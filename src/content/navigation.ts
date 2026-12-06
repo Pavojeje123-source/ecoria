@@ -47,3 +47,33 @@ export const PRIMARY_CTA = {
   label: "Explorar demostración",
   href: DEMO_ROUTE,
 } as const;
+
+/** Ruta del expediente del proyecto: competencia, viabilidad, impacto e IA. */
+export const PROJECT_ROUTE = "/proyecto";
+
+/**
+ * Acción secundaria.
+ *
+ * No entra en NAV_ITEMS a propósito: la cabecera recorre esa lista buscando un
+ * elemento del documento por `sectionId` para señalar la sección visible, y un
+ * enlace a otra ruta no tiene ninguno. Meterlo ahí rompería el observador en
+ * silencio.
+ */
+export const SECONDARY_CTA = {
+  label: "El proyecto",
+  href: PROJECT_ROUTE,
+} as const;
+
+/**
+ * Secciones internas de `/proyecto`.
+ *
+ * Estas sí son anclas relativas, y la excepción es deliberada: solo se usan
+ * dentro de la propia página, en su índice, donde no hay riesgo de que
+ * apunten a una sección que no exista.
+ */
+export const PROJECT_SECTIONS: readonly NavItem[] = [
+  { label: "Competencia", sectionId: "competencia", href: "/proyecto#competencia" },
+  { label: "Viabilidad", sectionId: "viabilidad", href: "/proyecto#viabilidad" },
+  { label: "Impacto", sectionId: "impacto", href: "/proyecto#impacto" },
+  { label: "IA", sectionId: "ia", href: "/proyecto#ia" },
+] as const;

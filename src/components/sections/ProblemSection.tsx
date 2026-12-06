@@ -1,9 +1,11 @@
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { ProvenanceTag } from "@/components/ui/ProvenanceTag";
 import { Section } from "@/components/ui/Section";
 import {
   LostOpportunityVisual,
   MixedWasteVisual,
 } from "@/components/visuals/ProblemVisuals";
+import { VOLUME_OPEN_QUESTIONS, WASTE_VOLUME } from "@/content/evidence";
 
 export function ProblemSection() {
   return (
@@ -37,8 +39,61 @@ export function ProblemSection() {
         </div>
       </div>
 
+      {/* Magnitud: la cifra que traemos como referencia, con su advertencia */}
+      <div className="mt-14 overflow-hidden rounded-2xl border border-forest/10 bg-cream lg:mt-20">
+        <div className="grid gap-8 p-6 sm:p-8 lg:grid-cols-[auto_1fr] lg:gap-12 lg:p-10">
+          <div className="lg:border-r lg:border-forest/10 lg:pr-12">
+            <p className="font-mono text-[0.6875rem] tracking-[0.18em] text-muted uppercase">
+              Orden de magnitud
+            </p>
+            <p className="mt-4 flex items-baseline gap-2">
+              <span className="text-5xl leading-none font-semibold tracking-[-0.03em] text-forest sm:text-6xl">
+                {WASTE_VOLUME.value}
+              </span>
+              <span className="text-base font-medium text-muted sm:text-lg">
+                {WASTE_VOLUME.unit}
+              </span>
+            </p>
+            <ProvenanceTag
+              provenance={WASTE_VOLUME.provenance}
+              className="mt-5"
+            />
+          </div>
+
+          <div>
+            <p className="text-base leading-relaxed text-ink sm:text-lg">
+              Es la referencia de volumen con la que trabajamos.{" "}
+              <strong className="font-medium text-forest">
+                No la hemos contrastado con un documento publicado
+              </strong>
+              , y tampoco está confirmado si corresponde al Mercado Campesino o
+              al conjunto de la ciudad. Esa diferencia cambia por completo lo
+              que significa la cifra, así que la publicamos sin afirmar el
+              alcance.
+            </p>
+            <p className="mt-4 font-mono text-[0.6875rem] tracking-[0.1em] text-muted uppercase">
+              Para poder usarla sin advertencias
+            </p>
+            <ul className="mt-3 flex flex-col gap-2">
+              {VOLUME_OPEN_QUESTIONS.map((question) => (
+                <li
+                  key={question}
+                  className="flex gap-2.5 text-sm leading-relaxed text-muted"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="mt-[0.4375rem] inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-amber"
+                  />
+                  {question}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
       {/* Composición de contraste */}
-      <div className="mt-14 grid gap-5 lg:mt-20 lg:grid-cols-2 lg:gap-6">
+      <div className="mt-5 grid gap-5 lg:mt-6 lg:grid-cols-2 lg:gap-6">
         <article className="group relative overflow-hidden rounded-2xl border border-forest/10 bg-cream p-6 transition-shadow duration-300 hover:shadow-[0_24px_48px_-32px_rgba(18,61,42,0.35)] sm:p-8">
           <p className="font-mono text-[0.6875rem] tracking-[0.18em] text-muted uppercase">
             01 · Residuos mezclados

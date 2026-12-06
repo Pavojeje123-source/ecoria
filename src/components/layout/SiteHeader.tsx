@@ -9,7 +9,7 @@ import {
   IconClose,
   IconMenu,
 } from "@/components/visuals/icons";
-import { NAV_ITEMS, PRIMARY_CTA } from "@/content/navigation";
+import { NAV_ITEMS, PRIMARY_CTA, SECONDARY_CTA } from "@/content/navigation";
 
 /**
  * Cabecera principal.
@@ -130,6 +130,13 @@ export function SiteHeader() {
 
             <div className="flex items-center gap-2">
               <Link
+                href={SECONDARY_CTA.href}
+                className="hidden items-center rounded-full px-3.5 py-2.5 text-sm text-muted transition-colors duration-200 hover:text-forest lg:inline-flex"
+              >
+                {SECONDARY_CTA.label}
+              </Link>
+
+              <Link
                 href={PRIMARY_CTA.href}
                 className="hidden items-center gap-2 rounded-full bg-forest px-[1.125rem] py-2.5 text-sm font-medium text-white shadow-[0_1px_2px_rgba(18,61,42,0.25)] transition-all duration-200 hover:bg-green hover:shadow-[0_6px_18px_-6px_rgba(36,122,74,0.55)] sm:inline-flex"
               >
@@ -159,6 +166,12 @@ export function SiteHeader() {
             <span className="hidden font-mono text-[0.625rem] tracking-[0.14em] text-muted uppercase sm:inline">
               Prototipo
             </span>
+            <Link
+              href={SECONDARY_CTA.href}
+              className="hidden items-center rounded-full px-3.5 py-2.5 text-sm text-muted transition-colors hover:text-forest sm:inline-flex"
+            >
+              {SECONDARY_CTA.label}
+            </Link>
             <Link
               href="/"
               className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/70 px-4 py-2.5 text-sm font-medium text-forest transition-colors hover:border-green/40 hover:bg-mint/50"
@@ -197,6 +210,16 @@ export function SiteHeader() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href={SECONDARY_CTA.href}
+                  onClick={() => setMenuRequested(false)}
+                  className="flex items-center justify-between border-b border-forest/8 py-3.5 text-base text-muted transition-colors hover:text-forest"
+                >
+                  {SECONDARY_CTA.label}
+                  <IconArrowRight className="h-4 w-4 opacity-40" />
+                </Link>
+              </li>
             </ul>
             <Link
               href={PRIMARY_CTA.href}
