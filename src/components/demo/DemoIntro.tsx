@@ -47,8 +47,11 @@ export function DemoIntro() {
       </div>
 
       {/* El recorrido, como idea */}
-      <div className="mt-10 overflow-x-auto">
-        <ol className="flex min-w-max items-center gap-2">
+      {/* Hasta lg las cinco pastillas no caben en una linea: envuelven. Con
+          desplazamiento horizontal un telefono mostraba solo dos de las cinco
+          etapas y nada indicaba que hubiera mas. */}
+      <div className="mt-10 lg:overflow-x-auto">
+        <ol className="flex flex-wrap items-center gap-2 gap-y-2.5 lg:min-w-max lg:flex-nowrap">
           {STAGES.map((stage, index) => (
             <li key={stage} className="flex items-center gap-2">
               <span className="flex items-center gap-2.5 rounded-full border border-forest/12 bg-white px-4 py-2.5">
