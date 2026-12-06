@@ -168,7 +168,7 @@ export function SiteHeader() {
             </span>
             <Link
               href={SECONDARY_CTA.href}
-              className="hidden items-center rounded-full px-3.5 py-2.5 text-sm text-muted transition-colors hover:text-forest sm:inline-flex"
+              className="inline-flex items-center rounded-full px-3 py-2.5 text-sm text-muted transition-colors hover:text-forest sm:px-3.5"
             >
               {SECONDARY_CTA.label}
             </Link>
@@ -176,7 +176,8 @@ export function SiteHeader() {
               href="/"
               className="inline-flex items-center gap-2 rounded-full border border-forest/15 bg-white/70 px-4 py-2.5 text-sm font-medium text-forest transition-colors hover:border-green/40 hover:bg-mint/50"
             >
-              Volver al inicio
+              <span className="sm:hidden">Inicio</span>
+              <span className="hidden sm:inline">Volver al inicio</span>
             </Link>
           </div>
         )}

@@ -104,7 +104,7 @@ export function DemoGuide({
                 >
                   Panel: {step.roleLabel}
                   {here ? (
-                    <span className="font-normal text-muted">· estás aquí</span>
+                    <span className="font-normal text-muted">· abierto</span>
                   ) : null}
                 </button>
               </div>
