@@ -1,0 +1,20 @@
+# Qué no se sube al desplegar con la CLI.
+#
+# Existiendo este archivo, Vercel deja de usar .gitignore como referencia, así
+# que aquí tiene que estar todo: lo pesado, lo generado y, sobre todo, los
+# archivos de entorno. Ninguna variable local debe viajar al despliegue; las
+# de producción se configuran en el panel del proyecto.
+
+node_modules
+.next
+.git
+.vercel
+
+# Secretos: nunca. Tampoco el ejemplo, que no hace falta en el servidor.
+.env
+.env.*
+
+# Material que no interviene en la construcción.
+tests
+supabase/tests
+docs
