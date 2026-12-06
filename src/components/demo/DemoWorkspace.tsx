@@ -7,6 +7,7 @@ import {
   IconReceiver,
 } from "@/components/visuals/icons";
 import { useDemo } from "./DemoContext";
+import { DemoGuide } from "./DemoGuide";
 import { MerchantPanel } from "./MerchantPanel";
 import { PassportView } from "./PassportView";
 import { ReceiverPanel } from "./ReceiverPanel";
@@ -65,11 +66,13 @@ export function DemoWorkspace() {
 
   return (
     <div className="mx-auto w-full max-w-6xl px-5 pb-20 sm:px-8 sm:pb-24">
+      <DemoGuide activeRole={role} onGo={setRole} />
+
       {/* Selector de papel */}
       <div
         role="tablist"
         aria-label="Punto de vista de la demostración"
-        className="grid grid-cols-3 gap-1 rounded-2xl border border-forest/10 bg-white p-1.5"
+        className="mt-6 grid grid-cols-3 gap-1 rounded-2xl border border-forest/10 bg-white p-1.5"
       >
         {ROLES.map(({ id, label, short, Icon }) => {
           const active = role === id;
