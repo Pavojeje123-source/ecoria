@@ -99,6 +99,7 @@ petición manipulada desde el navegador se rechace igual.
 | --- | --- | --- |
 | `/` | Pública | Problema, propuesta, personas, caso piloto |
 | `/demo` | Pública | Prototipo con datos ficticios, sin backend |
+| `/proyecto` | Pública | Competencia, viabilidad, impacto y postura sobre IA |
 | `/acceso` | Pública | Inicio de sesión por correo y contraseña |
 | `/panel` | Autenticada | Resumen de lo que permite el rol de la sesión |
 | `/panel/lotes` | Autenticada | Lotes visibles para ese usuario. **Diseñada, no construida** |
@@ -263,6 +264,7 @@ Claude Code), la declaración completa está en
 | [`CLAUDE.md`](CLAUDE.md) | Guía de arquitectura para asistentes de código |
 | [`SECURITY.md`](SECURITY.md) | Contrato de seguridad y tareas pendientes |
 | [`docs/database.md`](docs/database.md) | Modelo de datos, relaciones y permisos por rol |
+| [`docs/decisiones-producto.md`](docs/decisiones-producto.md) | Decisiones del equipo ya tomadas, y las que faltan por recuperar |
 | [`docs/validacion-pasaporte.md`](docs/validacion-pasaporte.md) | Guion de campo para el Mercado Campesino |
 | [`docs/ai-usage.md`](docs/ai-usage.md) | Declaración de uso de herramientas de IA |
 | [`docs/ai-evaluation-plan.md`](docs/ai-evaluation-plan.md) | Plan de evaluación de la funcionalidad de IA propuesta |
@@ -285,6 +287,11 @@ Claude Code), la declaración completa está en
   inmutabilidad del historial. Requieren Docker para ejecutarse.
 
 **Construido y verificado en lo que se puede verificar sin base de datos**
+
+- Portada con el testimonio de Doña Fani y la referencia de volumen de EMAT,
+  cada dato con su procedencia marcada en pantalla.
+- `/proyecto`: competencia, viabilidad, impacto medible y postura sobre IA.
+- Navegación: 66 enlaces internos comprobados, todos resuelven.
 
 - Inicio de sesión, cierre de sesión y renovación de la sesión en `proxy.ts`.
 - Protección de `/panel/*`: comprobado que `/panel`, `/panel/lotes` y
